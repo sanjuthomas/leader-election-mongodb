@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: leader-election
+  task:
+    scheduling:
+      enabled: true
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/leader_election}
+
+leader:
+  job-id: daily-settlement-job
+  lease-duration-seconds: 30
+  renew-interval-ms: 10000
+  acquisition-retry-ms: 2000
+  batch-interval-ms: 60000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+  metrics:
+    tags:
+      application: ${spring.application.name}
